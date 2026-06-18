@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganpati sale's Admin Panel | Enterprise Dashboard</title>
+  <!-- Google Fonts: Outfit for SaaS headings, Inter for UI data tables -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/admin.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN for premium interactive business analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-light-theme">
+
+  <!-- ADMIN VIEWPORT (Houses either Login Card or Main Dashboard Shell) -->
+  <div id="admin-viewport"></div>
+
+  <!-- DRAWER OVERLAYS -->
+  <div class="admin-drawer-overlay" id="admin-drawer-overlay"></div>
+
+  <!-- ADD / EDIT PRODUCT DRAWER -->
+  <div class="admin-drawer" id="product-drawer">
+    <div class="drawer-header">
+      <h3 id="drawer-title">Add Premium Product</h3>
+      <button onclick="window.AdminPanel.toggleProductDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body">
+      <form id="drawer-product-form" onsubmit="window.AdminPanel.saveProduct(event)">
+        <input type="hidden" id="form-product-id">
+        
+        <div class="admin-form-group">
+          <label for="form-product-name">Product Name *</label>
+          <input type="text" id="form-product-name" class="admin-form-input" placeholder="e.g. Veil Intelligent Wall-Hung Toilet" required>
+        </div>
+
+        <div class="admin-form-grid-2">
+          <div class="admin-form-group">
+            <label for="form-product-sku">SKU Code *</label>
+            <input type="text" id="form-product-sku" class="admin-form-input" placeholder="e.g. BL-TOI-928" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="form-product-brand">Brand *</label>
+            <select id="form-product-brand" class="admin-form-input" required>
+              <option value="Kohler">Kohler</option>
+              <option value="Jaquar">Jaquar</option>
+              <option value="Cera">Cera</option>
+              <option value="Hindware">Hindware</option>
+              <option value="Parryware">Parryware</option>
+              <option value="Somany">Somany</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-grid-2">
+          <div class="admin-form-group">
+            <label for="form-product-category">Category *</label>
+            <select id="form-product-category" class="admin-form-input" required>
+              <option value="Toilets & WC">Toilets & WC</option>
+              <option value="Wash Basins">Wash Basins</option>
+              <option value="Faucets & Taps">Faucets & Taps</option>
+              <option value="Showers">Showers</option>
+              <option value="Bathroom Vanities">Bathroom Vanities</option>
+              <option value="Kitchen Sinks">Kitchen Sinks</option>
+              <option value="Mirrors">Mirrors</option>
+              <option value="Tiles">Tiles</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="form-product-status">Inventory Status *</label>
+            <select id="form-product-status" class="admin-form-input" required>
+              <option value="Active">Active / In Stock</option>
+              <option value="Draft">Draft Mode</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-grid-2">
+          <div class="admin-form-group">
+            <label for="form-product-price">Original Price (INR) *</label>
+            <input type="number" id="form-product-price" class="admin-form-input" placeholder="e.g. 24500" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="form-product-discount">Discount Percentage (%)</label>
+            <input type="number" id="form-product-discount" class="admin-form-input" placeholder="e.g. 15" min="0" max="90" value="0">
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="form-product-stock">Stock Quantity *</label>
+          <input type="number" id="form-product-stock" class="admin-form-input" placeholder="e.g. 45" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="form-product-desc">Product Description *</label>
+          <textarea id="form-product-desc" class="admin-form-input" rows="4" placeholder="Enter luxury descriptive specs..." required></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label>Product Images *</label>
+          <div class="admin-drag-drop-zone" onclick="alert('File selector simulation triggered: Drag & drop image files')">
+            <i data-lucide="upload-cloud" style="width:36px; height:36px;"></i>
+            <p style="font-size:0.8rem; font-weight:600; margin-top:5px;">Click or Drag files here to upload</p>
+            <span style="font-size:0.7rem; color:var(--admin-text-light);">Supports JPEG, PNG, WEBP (Max 2MB)</span>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="form-product-spec-dimensions">Dimensions</label>
+          <input type="text" id="form-product-spec-dimensions" class="admin-form-input" placeholder="e.g. 540 x 380 x 360 mm">
+        </div>
+
+        <div class="admin-form-group">
+          <label for="form-product-spec-material">Material Specification</label>
+          <input type="text" id="form-product-spec-material" class="admin-form-input" placeholder="e.g. Vitreous China Ceramic">
+        </div>
+      </form>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-secondary" onclick="window.AdminPanel.toggleProductDrawer(false)">Cancel</button>
+      <button type="submit" form="drawer-product-form" class="btn-primary">Save Product</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganpati sale's | Premium Luxury Bathrooms & WC</title>
+  <!-- Google Fonts: Outfit for luxury headings, Inter for high readability UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="light-theme">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <a href="tel:+919461230050"><i data-lucide="phone" class="icon-sm"></i> +91 9461230050</a>
+        <a href="mailto:skgupta0050@gmail.com"><i data-lucide="mail" class="icon-sm"></i> skgupta0050@gmail.com</a>
+      </div>
+      <div class="top-bar-center">
+        <span>FREE DELIVERY on orders above ₹9999</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="#info?section=showroom-card-panel"><i data-lucide="map-pin" class="icon-sm"></i> Store Locator</a>
+        <a href="#dashboard?tab=orders"><i data-lucide="package" class="icon-sm"></i> Track Order</a>
+        <a href="#info"><i data-lucide="help-circle" class="icon-sm"></i> Help & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="main-header">
+    <div class="container header-grid">
+      <!-- LOGO -->
+      <div class="logo-area">
+        <a href="#landing" class="logo">
+          <span class="logo-main">GANPATI SALE'S</span>
+          <span class="logo-sub">SANITARY STORE</span>
+        </a>
+      </div>
+
+      <!-- SEARCH BAR -->
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands and more..." autocomplete="off">
+          <div class="category-select">
+            <select id="global-search-category">
+              <option value="">All Categories</option>
+              <option value="Toilets & WC">Toilets & WC</option>
+              <option value="Wash Basins">Wash Basins</option>
+              <option value="Faucets & Taps">Faucets & Taps</option>
+              <option value="Showers">Showers</option>
+              <option value="Bathroom Vanities">Bathroom Vanities</option>
+              <option value="Kitchen Sinks">Kitchen Sinks</option>
+              <option value="Mirrors">Mirrors</option>
+              <option value="Tiles">Tiles</option>
+            </select>
+            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+          </div>
+          <button id="global-search-button" class="btn-search"><i data-lucide="search"></i></button>
+        </div>
+        <!-- Live search suggestions dropdown -->
+        <div class="search-suggestions" id="search-suggestions-dropdown" style="display: none;"></div>
+      </div>
+
+      <!-- HEADER ACTIONS -->
+      <div class="header-actions">
+        <button class="action-btn" id="nav-compare-btn" title="Compare Products">
+          <div class="icon-badge-container">
+            <i data-lucide="git-compare"></i>
+            <span class="badge" id="compare-count">0</span>
+          </div>
+          <span class="action-label">Compare</span>
+        </button>
+
+        <button class="action-btn" id="nav-wishlist-btn" title="Wishlist">
+          <div class="icon-badge-container">
+            <i data-lucide="heart"></i>
+            <span class="badge" id="wishlist-count">0</span>
+          </div>
+          <span class="action-label">Wishlist</span>
+        </button>
+
+        <button class="action-btn" id="nav-cart-btn" title="Shopping Cart">
+          <div class="icon-badge-container">
+            <i data-lucide="shopping-bag"></i>
+            <span class="badge" id="cart-count">0</span>
+          </div>
+          <span class="action-label">Cart</span>
+        </button>
+
+        <button class="action-btn" id="nav-account-btn" title="My Account">
+          <i data-lucide="user"></i>
+          <span class="action-label" id="account-label">Account</span>
+        </button>
+
+        <!-- Theme Toggle Switch -->
+        <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i data-lucide="moon" class="moon-icon"></i>
+          <i data-lucide="sun" class="sun-icon" style="display:none;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navigation-bar">
+    <div class="container navigation-content">
+      <div class="mega-menu-trigger-container">
+        <button class="all-categories-btn" id="mega-menu-toggle">
+          <i data-lucide="menu"></i>
+          <span>ALL CATEGORIES</span>
+        </button>
+        
+        <!-- MEGA MENU -->
+        <div class="mega-menu" id="header-mega-menu">
+          <div class="mega-menu-grid">
+            <div class="mega-column">
+              <h3>Toilets & Sanitary</h3>
+              <ul>
+                <li><a href="#products?category=Toilets+%26+WC">Smart Toilets</a></li>
+                <li><a href="#products?category=Toilets+%26+WC">Wall-Hung closets</a></li>
+                <li><a href="#products?category=Toilets+%26+WC">One-Piece WCs</a></li>
+                <li><a href="#products?category=Toilets+%26+WC">Floor closets</a></li>
+              </ul>
+              <div class="spacer-sm"></div>
+              <h3>Wash Basins</h3>
+              <ul>
+                <li><a href="#products?category=Wash+Basins">Countertop Bowls</a></li>
+                <li><a href="#products?category=Wash+Basins">Matte Designer Basins</a></li>
+                <li><a href="#products?category=Wash+Basins">Pedestal Basins</a></li>
+                <li><a href="#products?category=Wash+Basins">Semi-Recessed Sinks</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h3>Faucets & Fittings</h3>
+              <ul>
+                <li><a href="#products?category=Faucets+%26+Taps">Basin Mixers</a></li>
+                <li><a href="#products?category=Faucets+%26+Taps">Tall Boy Mixers</a></li>
+                <li><a href="#products?category=Faucets+%26+Taps">Sensor Taps</a></li>
+                <li><a href="#products?category=Faucets+%26+Taps">Wall Mounted Mixers</a></li>
+              </ul>
+              <div class="spacer-sm"></div>
+              <h3>Luxury Showers</h3>
+              <ul>
+                <li><a href="#products?category=Showers">Ceiling Rainfall Showers</a></li>
+                <li><a href="#products?category=Showers">Shower Columns</a></li>
+                <li><a href="#products?category=Showers">Massage Panels</a></li>
+                <li><a href="#products?category=Showers">Thermostatic Jets</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h3>Vanities & Sinks</h3>
+              <ul>
+                <li><a href="#products?category=Bathroom+Vanities">Double Sink Cabinets</a></li>
+                <li><a href="#products?category=Bathroom+Vanities">Solid Oak Vanities</a></li>
+                <li><a href="#products?category=Bathroom+Vanities">PVC Waterproof Sets</a></li>
+                <li><a href="#products?category=Kitchen+Sinks">Double Bowl Sinks</a></li>
+                <li><a href="#products?category=Kitchen+Sinks">Quartz Granite Sinks</a></li>
+                <li><a href="#products?category=Kitchen+Sinks">Workstation Sinks</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h3>Mirrors & Tiles</h3>
+              <ul>
+                <li><a href="#products?category=Mirrors">LED Backlit Mirrors</a></li>
+                <li><a href="#products?category=Mirrors">Smart Bluetooth Mirrors</a></li>
+                <li><a href="#products?category=Mirrors">Frameless Beveled Mirrors</a></li>
+                <li><a href="#products?category=Tiles">Carrara Marble Tiles</a></li>
+                <li><a href="#products?category=Tiles">Calacatta Gold Tiles</a></li>
+                <li><a href="#products?category=Tiles">Textured Wall Tiles</a></li>
+              </ul>
+            </div>
+            <div class="mega-promo-column">
+              <div class="promo-card">
+                <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=400&q=80" alt="Promo">
+                <div class="promo-overlay">
+                  <h4>ARTIZE SPECIAL</h4>
+                  <p>Up to 20% off luxury design basins</p>
+                  <a href="#products?brand=Jaquar" class="btn-promo-shop">Shop Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN MENU -->
+      <ul class="main-menu">
+        <li><a href="#landing" class="nav-link active">HOME</a></li>
+        <li><a href="#products" class="nav-link">SHOP</a></li>
+        <li class="has-dropdown">
+          <a href="#products" class="nav-link">BRANDS <i data-lucide="chevron-down" class="menu-chevron"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#products?brand=Kohler">Kohler</a></li>
+            <li><a href="#products?brand=Jaquar">Jaquar</a></li>
+            <li><a href="#products?brand=Cera">Cera</a></li>
+            <li><a href="#products?brand=Hindware">Hindware</a></li>
+            <li><a href="#products?brand=Parryware">Parryware</a></li>
+            <li><a href="#products?brand=Somany">Somany</a></li>
+          </ul>
+        </li>
+        <li><a href="#products?discount=10" class="nav-link">OFFERS</a></li>
+        <li><a href="#landing#inspiration-gallery" class="nav-link">BATHROOM INSPIRATION</a></li>
+        <li><a href="#products?sort=newest" class="nav-link">NEW ARRIVALS</a></li>
+        <li><a href="#landing#why-choose-us" class="nav-link">ABOUT US</a></li>
+        <li><a href="#info" class="nav-link">CONTACT & HELP</a></li>
+      </ul>
+      
+      <!-- MOBILE MENU TRIGGER -->
+      <button class="mobile-menu-trigger" id="mobile-menu-trigger-btn">
+        <i data-lucide="menu" class="open-icon"></i>
+        <i data-lucide="x" class="close-icon" style="display:none;"></i>
+      </button>
+    </div>
+
+    <!-- MOBILE NAVIGATION SIDEBAR -->
+    <div class="mobile-nav-sidebar" id="mobile-nav">
+      <div class="mobile-nav-header">
+        <h4>Ganpati sale's Menu</h4>
+        <button class="close-mobile-nav" id="close-mobile-nav-btn"><i data-lucide="x"></i></button>
+      </div>
+      <ul class="mobile-menu-list">
+        <li><a href="#landing">Home</a></li>
+        <li><a href="#products">Shop Catalog</a></li>
+        <li class="mobile-collapsible">
+          <a href="#" class="mobile-dropdown-toggle">Categories <i data-lucide="chevron-down"></i></a>
+          <ul class="mobile-submenu" style="display:none;">
+            <li><a href="#products?category=Toilets+%26+WC">Toilets & WC</a></li>
+            <li><a href="#products?category=Wash+Basins">Wash Basins</a></li>
+            <li><a href="#products?category=Faucets+%26+Taps">Faucets & Taps</a></li>
+            <li><a href="#products?category=Showers">Showers</a></li>
+            <li><a href="#products?category=Bathroom+Vanities">Bathroom Vanities</a></li>
+            <li><a href="#products?category=Kitchen+Sinks">Kitchen Sinks</a></li>
+            <li><a href="#products?category=Mirrors">Mirrors</a></li>
+            <li><a href="#products?category=Tiles">Tiles</a></li>
+          </ul>
+        </li>
+        <li class="mobile-collapsible">
+          <a href="#" class="mobile-dropdown-toggle">Brands <i data-lucide="chevron-down"></i></a>
+          <ul class="mobile-submenu" style="display:none;">
+            <li><a href="#products?brand=Kohler">Kohler</a></li>
+            <li><a href="#products?brand=Jaquar">Jaquar</a></li>
+            <li><a href="#products?brand=Cera">Cera</a></li>
+            <li><a href="#products?brand=Hindware">Hindware</a></li>
+            <li><a href="#products?brand=Parryware">Parryware</a></li>
+            <li><a href="#products?brand=Somany">Somany</a></li>
+          </ul>
+        </li>
+        <li><a href="#products?discount=10">Hot Offers</a></li>
+        <li><a href="#landing#inspiration-gallery">Inspiration Gallery</a></li>
+        <li><a href="#dashboard">My Dashboard</a></li>
+        <li><a href="#dashboard?tab=orders">Track Orders</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-overlay" id="mobile-nav-overlay"></div>
+  </nav>
+
+  <!-- LOADING ANIMATION SCREEN -->
+  <div class="loading-screen" id="global-loading">
+    <div class="loader-container">
+      <div class="loader-logo">GANPATI SALE'S</div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+      <span class="loader-text">Loading Luxury Showroom...</span>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT (Where SPA renders active page) -->
+  <main id="app-viewport"></main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <!-- Left Column: About & Socials -->
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <span class="logo-main">GANPATI SALE'S</span>
+          <span class="logo-sub">SANITARY STORE</span>
+        </div>
+        <p>Premium sanitaryware and bathroom solutions since 2009. Crafting luxury spaces with architectural precision.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center Column: Quick Navigation Links -->
+      <div class="footer-col footer-nav-links">
+        <h3>Quick Links</h3>
+        <ul class="footer-simple-links">
+          <li><a href="#landing">Home Showroom</a></li>
+          <li><a href="#products">Explore Collections</a></li>
+          <li><a href="#dashboard">My Dashboard</a></li>
+          <li><a href="#info">Help & FAQ Center</a></li>
+          <li><a href="#info?section=showroom-card-panel">Showroom Locator</a></li>
+          <li><a href="#info?section=contact-form-panel">Consult Design Expert</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Newsletter Subscription -->
+      <div class="footer-col footer-newsletter-col">
+        <h3>Stay Updated</h3>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 15px;">Subscribe to receive exclusive launches and design trends.</p>
+        <div class="newsletter-form">
+          <div class="newsletter-input-group">
+            <input type="email" id="newsletter-email" placeholder="Your Email Address">
+            <button class="btn-subscribe" id="newsletter-btn"><i data-lucide="send"></i></button>
+          </div>
+          <span class="newsletter-success" id="newsletter-msg" style="display:none;">Subscribed successfully!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 Ganpati sale's. All Rights Reserved.</p>
+        <div class="payment-methods-icons">
+          <i data-lucide="credit-card" title="Credit Card"></i>
+          <span class="payment-mock-text">UPI / Net Banking / COD Accepted</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDE-DRAWER -->
+  <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="side-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Bag (<span id="drawer-cart-count">0</span>)</h3>
+      <button class="close-drawer-btn" id="close-cart-drawer"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="drawer-cart-items-container">
+      <!-- Dynamic cart items load here -->
+    </div>
+    <div class="drawer-footer" id="drawer-cart-footer">
+      <div class="drawer-summary-row">
+        <span>Subtotal</span>
+        <span id="drawer-subtotal">₹0</span>
+      </div>
+      <p class="drawer-tax-notice">Taxes, GST, and shipping calculated at checkout.</p>
+      <div class="drawer-actions">
+        <a href="#cart" class="btn-view-cart btn-block">View Full Cart</a>
+        <a href="#checkout" class="btn-checkout btn-block">Proceed To Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT COMPARISON BOTTOM DRAWER -->
+  <div class="compare-drawer" id="compare-bar" style="display:none;">
+    <div class="container compare-bar-content">
+      <div class="compare-bar-left">
+        <h4>Compare Products (<span id="compare-bar-count">0</span>/3)</h4>
+        <p>Select up to 3 products to compare specs</p>
+      </div>
+      <div class="compare-bar-center" id="compare-bar-items">
+        <!-- Dyn compare cards -->
+      </div>
+      <div class="compare-bar-right">
+        <button class="btn-compare-now" id="compare-trigger-btn">Compare Now</button>
+        <button class="btn-compare-clear" id="compare-clear-btn">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE MODAL -->
+  <div class="modal-overlay" id="compare-modal-overlay"></div>
+  <div class="compare-modal" id="compare-modal">
+    <div class="modal-header">
+      <h2>Product Comparison Matrix</h2>
+      <button class="close-modal-btn" id="close-compare-modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" id="compare-modal-table-container">
+      <!-- Dynamic Comparison Table -->
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-overlay" id="quickview-modal-overlay"></div>
+  <div class="quickview-modal" id="quickview-modal">
+    <button class="close-modal-btn" id="close-quickview-modal"><i data-lucide="x"></i></button>
+    <div class="quickview-grid" id="quickview-modal-content">
+      <!-- Dynamic Quickview Details -->
+    </div>
+  </div>
+
+  <!-- FLOATING ELEMENTS -->
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top-btn" title="Back To Top"><i data-lucide="arrow-up"></i></button>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/919461230050?text=Hi!%20I%20am%20interested%20in%20Ganpati%20sale's%20sanitaryware." class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="24" height="24" fill="#FFFFFF">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L3.2 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/products.js?v=2"></script>
+  <script src="js/pages/landing.js?v=2"></script>
+  <script src="js/pages/products.js?v=2"></script>
+  <script src="js/pages/detail.js?v=2"></script>
+  <script src="js/pages/cart.js?v=2"></script>
+  <script src="js/pages/checkout.js?v=2"></script>
+  <script src="js/pages/dashboard.js?v=2"></script>
+  <script src="js/pages/comparison.js?v=2"></script>
+  <script src="js/pages/info.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
